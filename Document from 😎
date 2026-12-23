@@ -4,37 +4,33 @@
       "cell_type": "markdown",
       "metadata": {},
       "source": [
-        "# Object-Oriented Programming (OOP) — Assignment 5\n",
-        "**Python | Jupyter Notebook**\n",
+        "# Python Programming — Assignment 04\n",
+        "## Functions, Modules & File Handling\n",
+        "**Level:** Intermediate | **Total Questions:** 10\n",
         "\n",
         "**Student Name:** ____________________  \n",
         "**Roll Number:** ____________________  \n",
-        "**Course:** Object-Oriented Programming\n",
+        "**Course:** Python Programming\n",
         "\n",
-        "## Assignment coverage\n",
-        "This notebook demonstrates every topic listed in the assignment screenshot:\n",
-        "1. Classes and Objects\n",
-        "2. Constructors\n",
-        "3. Instance Variables and Class Variables\n",
-        "4. Instance Methods, Class Methods and Static Methods\n",
-        "5. Inheritance: Single, Multiple, Multilevel, Hierarchical and Hybrid\n",
-        "6. Method Overriding\n",
-        "7. Polymorphism\n",
-        "8. Encapsulation\n",
-        "9. Abstraction\n",
-        "10. Composition\n",
+        "### Instructions followed\n",
+        "- Separate functions are used for separate operations.\n",
+        "- Parameters, arguments, default arguments, `*args`, `**kwargs`, and return statements are demonstrated.\n",
+        "- Scope of variables is demonstrated.\n",
+        "- Built-in and custom modules are used.\n",
+        "- File handling includes reading, writing, and appending.\n",
+        "- Exception handling is included.\n",
+        "- **No classes or OOP concepts are used**, as instructed.\n",
         "\n",
-        "> **Note:** The provided screenshot contains the topic list and rules, but not the individual question statements. Therefore, this notebook is a complete topic-wise solved assignment built around practical examples. If your teacher shared separate question pages, those can be used to align the examples exactly with the questions."
+        "> **Important:** The shared screenshot shows the assignment title, topics, rules, and says there are 10 questions. It does not show the actual 10 question statements. This notebook therefore provides 10 complete, topic-based solutions matching the visible syllabus. If you share the remaining pages, the solutions can be adjusted to the teacher's exact questions."
       ]
     },
     {
       "cell_type": "markdown",
       "metadata": {},
       "source": [
-        "## 1. Classes and Objects\n",
+        "## Question 1 — Function, Parameters, Arguments and Return Statement\n",
         "\n",
-        "A **class** is a blueprint, while an **object** is an instance created from that class.  \n",
-        "In this example, `Student` is a class and `student1` and `student2` are its objects."
+        "Write a function that accepts two numbers and an operation, performs the selected calculation, and returns the result."
       ]
     },
     {
@@ -43,142 +39,34 @@
       "metadata": {},
       "outputs": [],
       "source": [
-        "class Student:\n",
-        "    def display_info(self):\n",
-        "        print(\"I am a student.\")\n",
-        "\n",
-        "student1 = Student()\n",
-        "student2 = Student()\n",
-        "\n",
-        "student1.display_info()\n",
-        "student2.display_info()"
-      ]
-    },
-    {
-      "cell_type": "markdown",
-      "metadata": {},
-      "source": [
-        "## 2. Constructors\n",
-        "\n",
-        "A constructor is the `__init__()` method. It runs automatically when an object is created and initializes its data."
-      ]
-    },
-    {
-      "cell_type": "code",
-      "execution_count": null,
-      "metadata": {},
-      "outputs": [],
-      "source": [
-        "class Student:\n",
-        "    def __init__(self, name, roll_number):\n",
-        "        self.name = name\n",
-        "        self.roll_number = roll_number\n",
-        "\n",
-        "    def display_info(self):\n",
-        "        print(\"Name:\", self.name)\n",
-        "        print(\"Roll Number:\", self.roll_number)\n",
-        "\n",
-        "student1 = Student(\"Ali\", 101)\n",
-        "student2 = Student(\"Sara\", 102)\n",
-        "\n",
-        "student1.display_info()\n",
-        "print()\n",
-        "student2.display_info()"
-      ]
-    },
-    {
-      "cell_type": "markdown",
-      "metadata": {},
-      "source": [
-        "## 3. Instance Variables and Class Variables\n",
-        "\n",
-        "- **Instance variables** belong to an individual object. Each object can have a different value.\n",
-        "- **Class variables** are shared by all objects of the class unless an object overrides the value."
-      ]
-    },
-    {
-      "cell_type": "code",
-      "execution_count": null,
-      "metadata": {},
-      "outputs": [],
-      "source": [
-        "class Employee:\n",
-        "    company_name = \"Tech Solutions\"  # Class variable\n",
-        "\n",
-        "    def __init__(self, name, salary):\n",
-        "        self.name = name              # Instance variable\n",
-        "        self.salary = salary          # Instance variable\n",
-        "\n",
-        "    def display(self):\n",
-        "        print(\"Employee:\", self.name)\n",
-        "        print(\"Salary:\", self.salary)\n",
-        "        print(\"Company:\", Employee.company_name)\n",
-        "\n",
-        "employee1 = Employee(\"Ahmed\", 50000)\n",
-        "employee2 = Employee(\"Hina\", 60000)\n",
-        "\n",
-        "employee1.display()\n",
-        "print()\n",
-        "employee2.display()"
-      ]
-    },
-    {
-      "cell_type": "markdown",
-      "metadata": {},
-      "source": [
-        "## 4. Instance Methods, Class Methods and Static Methods\n",
-        "\n",
-        "- An **instance method** uses `self` and can access object data.\n",
-        "- A **class method** uses `cls` and works with class-level data.\n",
-        "- A **static method** does not automatically receive `self` or `cls`; it is used for a related utility operation."
-      ]
-    },
-    {
-      "cell_type": "code",
-      "execution_count": null,
-      "metadata": {},
-      "outputs": [],
-      "source": [
-        "class Calculator:\n",
-        "    calculation_count = 0\n",
-        "\n",
-        "    def __init__(self, owner):\n",
-        "        self.owner = owner\n",
-        "\n",
-        "    # Instance method\n",
-        "    def add(self, number1, number2):\n",
-        "        Calculator.calculation_count += 1\n",
+        "def calculate(number1, number2, operation):\n",
+        "    if operation == \"add\":\n",
         "        return number1 + number2\n",
+        "    elif operation == \"subtract\":\n",
+        "        return number1 - number2\n",
+        "    elif operation == \"multiply\":\n",
+        "        return number1 * number2\n",
+        "    elif operation == \"divide\":\n",
+        "        if number2 == 0:\n",
+        "            return \"Cannot divide by zero.\"\n",
+        "        return number1 / number2\n",
+        "    else:\n",
+        "        return \"Invalid operation.\"\n",
         "\n",
-        "    # Class method\n",
-        "    @classmethod\n",
-        "    def show_calculation_count(cls):\n",
-        "        print(\"Total calculations:\", cls.calculation_count)\n",
-        "\n",
-        "    # Static method\n",
-        "    @staticmethod\n",
-        "    def is_even(number):\n",
-        "        return number % 2 == 0\n",
-        "\n",
-        "calculator = Calculator(\"Ahsan\")\n",
-        "\n",
-        "print(\"Owner:\", calculator.owner)\n",
-        "print(\"Addition:\", calculator.add(10, 20))\n",
-        "print(\"Is 8 even?\", Calculator.is_even(8))\n",
-        "Calculator.show_calculation_count()"
+        "# Function calls (arguments are passed to parameters)\n",
+        "print(\"Addition:\", calculate(20, 5, \"add\"))\n",
+        "print(\"Subtraction:\", calculate(20, 5, \"subtract\"))\n",
+        "print(\"Multiplication:\", calculate(20, 5, \"multiply\"))\n",
+        "print(\"Division:\", calculate(20, 5, \"divide\"))"
       ]
     },
     {
       "cell_type": "markdown",
       "metadata": {},
       "source": [
-        "## 5. Inheritance\n",
+        "## Question 2 — Default Arguments\n",
         "\n",
-        "Inheritance allows a child class to reuse attributes and methods of a parent class.\n",
-        "\n",
-        "### 5.1 Single Inheritance\n",
-        "\n",
-        "One child class inherits from one parent class."
+        "Write a function to calculate the total price after applying a discount. Use a default discount value so the function can be called with or without a discount argument."
       ]
     },
     {
@@ -187,29 +75,23 @@
       "metadata": {},
       "outputs": [],
       "source": [
-        "class Person:\n",
-        "    def __init__(self, name):\n",
-        "        self.name = name\n",
+        "def calculate_total(price, discount=0):\n",
+        "    discount_amount = price * discount / 100\n",
+        "    final_price = price - discount_amount\n",
+        "    return final_price\n",
         "\n",
-        "    def introduce(self):\n",
-        "        print(\"My name is\", self.name)\n",
-        "\n",
-        "class Student(Person):\n",
-        "    def study(self):\n",
-        "        print(self.name, \"is studying.\")\n",
-        "\n",
-        "student = Student(\"Ali\")\n",
-        "student.introduce()\n",
-        "student.study()"
+        "print(\"Without discount:\", calculate_total(5000))\n",
+        "print(\"With 10% discount:\", calculate_total(5000, 10))\n",
+        "print(\"With 20% discount:\", calculate_total(5000, 20))"
       ]
     },
     {
       "cell_type": "markdown",
       "metadata": {},
       "source": [
-        "### 5.2 Multiple Inheritance\n",
+        "## Question 3 — `*args` and `**kwargs`\n",
         "\n",
-        "One child class inherits from more than one parent class."
+        "Write one function that accepts any number of marks using `*args` and another function that accepts keyword details using `**kwargs`."
       ]
     },
     {
@@ -218,31 +100,32 @@
       "metadata": {},
       "outputs": [],
       "source": [
-        "class Father:\n",
-        "    def father_skill(self):\n",
-        "        print(\"Father: Gardening\")\n",
+        "def calculate_average(*marks):\n",
+        "    if len(marks) == 0:\n",
+        "        return 0\n",
+        "    return sum(marks) / len(marks)\n",
         "\n",
-        "class Mother:\n",
-        "    def mother_skill(self):\n",
-        "        print(\"Mother: Cooking\")\n",
+        "def display_student_details(**details):\n",
+        "    for key, value in details.items():\n",
+        "        print(key, \":\", value)\n",
         "\n",
-        "class Child(Father, Mother):\n",
-        "    def child_skill(self):\n",
-        "        print(\"Child: Programming\")\n",
+        "print(\"Average marks:\", calculate_average(78, 85, 90, 67))\n",
         "\n",
-        "child = Child()\n",
-        "child.father_skill()\n",
-        "child.mother_skill()\n",
-        "child.child_skill()"
+        "display_student_details(\n",
+        "    name=\"Ahsan\",\n",
+        "    roll_number=\"CS-101\",\n",
+        "    course=\"Python Programming\",\n",
+        "    city=\"Karachi\"\n",
+        ")"
       ]
     },
     {
       "cell_type": "markdown",
       "metadata": {},
       "source": [
-        "### 5.3 Multilevel Inheritance\n",
+        "## Question 4 — Scope of Variables\n",
         "\n",
-        "A class inherits from a child class, forming a chain of inheritance."
+        "Demonstrate local and global variables. A local variable is available inside its function, while a global variable is defined outside functions. Use `global` to update the global variable."
       ]
     },
     {
@@ -251,31 +134,36 @@
       "metadata": {},
       "outputs": [],
       "source": [
-        "class LivingThing:\n",
-        "    def breathe(self):\n",
-        "        print(\"Living things breathe.\")\n",
+        "message = \"I am a global variable.\"\n",
         "\n",
-        "class Animal(LivingThing):\n",
-        "    def move(self):\n",
-        "        print(\"Animals can move.\")\n",
+        "def show_scope():\n",
+        "    local_message = \"I am a local variable.\"\n",
+        "    print(\"Inside function:\")\n",
+        "    print(message)\n",
+        "    print(local_message)\n",
         "\n",
-        "class Dog(Animal):\n",
-        "    def bark(self):\n",
-        "        print(\"Dog is barking.\")\n",
+        "def update_counter():\n",
+        "    global counter\n",
+        "    counter += 1\n",
         "\n",
-        "dog = Dog()\n",
-        "dog.breathe()\n",
-        "dog.move()\n",
-        "dog.bark()"
+        "counter = 0\n",
+        "show_scope()\n",
+        "update_counter()\n",
+        "update_counter()\n",
+        "\n",
+        "print(\"\\nCounter after function calls:\", counter)\n",
+        "print(message)\n",
+        "\n",
+        "# local_message cannot be accessed here because it is local to show_scope()."
       ]
     },
     {
       "cell_type": "markdown",
       "metadata": {},
       "source": [
-        "### 5.4 Hierarchical Inheritance\n",
+        "## Question 5 — Built-in Modules and Imports\n",
         "\n",
-        "More than one child class inherits from the same parent class."
+        "Use Python's built-in `math` and `random` modules. Calculate the square root and area of a circle, then generate a random number."
       ]
     },
     {
@@ -284,35 +172,29 @@
       "metadata": {},
       "outputs": [],
       "source": [
-        "class Vehicle:\n",
-        "    def start(self):\n",
-        "        print(\"Vehicle has started.\")\n",
+        "import math\n",
+        "import random\n",
         "\n",
-        "class Car(Vehicle):\n",
-        "    def drive(self):\n",
-        "        print(\"Car is being driven.\")\n",
+        "def calculate_circle_area(radius):\n",
+        "    return math.pi * radius ** 2\n",
         "\n",
-        "class Bike(Vehicle):\n",
-        "    def ride(self):\n",
-        "        print(\"Bike is being ridden.\")\n",
+        "number = 81\n",
+        "radius = 5\n",
         "\n",
-        "car = Car()\n",
-        "bike = Bike()\n",
-        "\n",
-        "car.start()\n",
-        "car.drive()\n",
-        "print()\n",
-        "bike.start()\n",
-        "bike.ride()"
+        "print(\"Square root of\", number, \"is\", math.sqrt(number))\n",
+        "print(\"Area of circle:\", round(calculate_circle_area(radius), 2))\n",
+        "print(\"Random number between 1 and 100:\", random.randint(1, 100))"
       ]
     },
     {
       "cell_type": "markdown",
       "metadata": {},
       "source": [
-        "### 5.5 Hybrid Inheritance\n",
+        "## Question 6 — Custom Module and Import\n",
         "\n",
-        "Hybrid inheritance is a combination of two or more inheritance types. This example combines hierarchical and multiple inheritance."
+        "Create a custom module named `my_operations.py` with separate functions, then import and use those functions.\n",
+        "\n",
+        "**Jupyter note:** The `%%writefile` command creates a Python file in the notebook's current working directory. Run the module-creation cell before the import cell."
       ]
     },
     {
@@ -321,36 +203,17 @@
       "metadata": {},
       "outputs": [],
       "source": [
-        "class Person:\n",
-        "    def show_person(self):\n",
-        "        print(\"This is a person.\")\n",
+        "%%writefile my_operations.py\n",
+        "def add(a, b):\n",
+        "    return a + b\n",
         "\n",
-        "class Student(Person):\n",
-        "    def study(self):\n",
-        "        print(\"Student is studying.\")\n",
+        "def multiply(a, b):\n",
+        "    return a * b\n",
         "\n",
-        "class Athlete(Person):\n",
-        "    def play(self):\n",
-        "        print(\"Athlete is playing.\")\n",
-        "\n",
-        "class StudentAthlete(Student, Athlete):\n",
-        "    def participate(self):\n",
-        "        print(\"Student athlete participates in both activities.\")\n",
-        "\n",
-        "player = StudentAthlete()\n",
-        "player.show_person()\n",
-        "player.study()\n",
-        "player.play()\n",
-        "player.participate()"
-      ]
-    },
-    {
-      "cell_type": "markdown",
-      "metadata": {},
-      "source": [
-        "## 6. Method Overriding\n",
-        "\n",
-        "Method overriding occurs when a child class provides its own implementation of a method already defined in the parent class."
+        "def find_maximum(numbers):\n",
+        "    if not numbers:\n",
+        "        return None\n",
+        "    return max(numbers)"
       ]
     },
     {
@@ -359,34 +222,20 @@
       "metadata": {},
       "outputs": [],
       "source": [
-        "class Animal:\n",
-        "    def sound(self):\n",
-        "        print(\"Animal makes a sound.\")\n",
+        "import my_operations\n",
         "\n",
-        "class Cat(Animal):\n",
-        "    def sound(self):\n",
-        "        print(\"Cat says Meow.\")\n",
-        "\n",
-        "class Cow(Animal):\n",
-        "    def sound(self):\n",
-        "        print(\"Cow says Moo.\")\n",
-        "\n",
-        "animal = Animal()\n",
-        "cat = Cat()\n",
-        "cow = Cow()\n",
-        "\n",
-        "animal.sound()\n",
-        "cat.sound()\n",
-        "cow.sound()"
+        "print(\"Addition:\", my_operations.add(12, 8))\n",
+        "print(\"Multiplication:\", my_operations.multiply(6, 7))\n",
+        "print(\"Maximum value:\", my_operations.find_maximum([12, 45, 7, 31]))"
       ]
     },
     {
       "cell_type": "markdown",
       "metadata": {},
       "source": [
-        "## 7. Polymorphism\n",
+        "## Question 7 — File Handling: Write to a File\n",
         "\n",
-        "Polymorphism means “many forms.” Different objects can respond to the same method call in their own way."
+        "Write student information to a text file using write mode (`\"w\"`). Write mode creates the file if it does not exist and replaces its previous contents if it does."
       ]
     },
     {
@@ -395,38 +244,24 @@
       "metadata": {},
       "outputs": [],
       "source": [
-        "class Shape:\n",
-        "    def area(self):\n",
-        "        raise NotImplementedError(\"Child class must implement area().\")\n",
+        "def save_student_info(filename, name, roll_number, marks):\n",
+        "    with open(filename, \"w\", encoding=\"utf-8\") as file:\n",
+        "        file.write(\"Student Information\\n\")\n",
+        "        file.write(\"Name: \" + name + \"\\n\")\n",
+        "        file.write(\"Roll Number: \" + roll_number + \"\\n\")\n",
+        "        file.write(\"Marks: \" + str(marks) + \"\\n\")\n",
+        "    print(\"Student information saved successfully.\")\n",
         "\n",
-        "class Rectangle(Shape):\n",
-        "    def __init__(self, length, width):\n",
-        "        self.length = length\n",
-        "        self.width = width\n",
-        "\n",
-        "    def area(self):\n",
-        "        return self.length * self.width\n",
-        "\n",
-        "class Circle(Shape):\n",
-        "    def __init__(self, radius):\n",
-        "        self.radius = radius\n",
-        "\n",
-        "    def area(self):\n",
-        "        return 3.14 * self.radius * self.radius\n",
-        "\n",
-        "shapes = [Rectangle(5, 4), Circle(3)]\n",
-        "\n",
-        "for shape in shapes:\n",
-        "    print(\"Area:\", shape.area())"
+        "save_student_info(\"student.txt\", \"Ahsan\", \"CS-101\", 85)"
       ]
     },
     {
       "cell_type": "markdown",
       "metadata": {},
       "source": [
-        "## 8. Encapsulation\n",
+        "## Question 8 — File Handling: Read and Append\n",
         "\n",
-        "Encapsulation bundles data and methods inside a class and controls direct access to internal data. In Python, a double underscore (`__`) name uses name mangling to discourage direct access."
+        "Read the contents of `student.txt`, append another record using append mode (`\"a\"`), and read the updated file again."
       ]
     },
     {
@@ -435,101 +270,152 @@
       "metadata": {},
       "outputs": [],
       "source": [
-        "class BankAccount:\n",
-        "    def __init__(self, owner, balance):\n",
-        "        self.owner = owner\n",
-        "        self.__balance = balance\n",
+        "def read_file(filename):\n",
+        "    try:\n",
+        "        with open(filename, \"r\", encoding=\"utf-8\") as file:\n",
+        "            print(file.read())\n",
+        "    except FileNotFoundError:\n",
+        "        print(\"File was not found.\")\n",
         "\n",
-        "    def deposit(self, amount):\n",
-        "        if amount > 0:\n",
-        "            self.__balance += amount\n",
-        "            print(\"Deposit successful.\")\n",
+        "def append_student(filename, name, roll_number, marks):\n",
+        "    with open(filename, \"a\", encoding=\"utf-8\") as file:\n",
+        "        file.write(\"\\nAdditional Student Information\\n\")\n",
+        "        file.write(\"Name: \" + name + \"\\n\")\n",
+        "        file.write(\"Roll Number: \" + roll_number + \"\\n\")\n",
+        "        file.write(\"Marks: \" + str(marks) + \"\\n\")\n",
+        "    print(\"New student record appended.\")\n",
+        "\n",
+        "print(\"Original file:\")\n",
+        "read_file(\"student.txt\")\n",
+        "\n",
+        "append_student(\"student.txt\", \"Sara\", \"CS-102\", 91)\n",
+        "\n",
+        "print(\"\\nUpdated file:\")\n",
+        "read_file(\"student.txt\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Question 9 — Exception Handling\n",
+        "\n",
+        "Write a program that takes two numbers from the user and handles invalid input and division by zero using `try`, `except`, and `finally`."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "def safe_division():\n",
+        "    try:\n",
+        "        first_number = float(input(\"Enter first number: \"))\n",
+        "        second_number = float(input(\"Enter second number: \"))\n",
+        "        result = first_number / second_number\n",
+        "        print(\"Result:\", result)\n",
+        "    except ValueError:\n",
+        "        print(\"Invalid input. Please enter numeric values.\")\n",
+        "    except ZeroDivisionError:\n",
+        "        print(\"Cannot divide a number by zero.\")\n",
+        "    finally:\n",
+        "        print(\"Division operation completed.\")\n",
+        "\n",
+        "safe_division()"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Question 10 — Mini Project: Student Result Manager (Functions + Modules + File Handling + Exceptions)\n",
+        "\n",
+        "Create a menu-based program using separate functions. It should add a student's record, display saved records, calculate grades, and store data in a file. This solution uses functions only and does not use classes."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "def calculate_grade(marks):\n",
+        "    if marks >= 80:\n",
+        "        return \"A\"\n",
+        "    elif marks >= 70:\n",
+        "        return \"B\"\n",
+        "    elif marks >= 60:\n",
+        "        return \"C\"\n",
+        "    elif marks >= 50:\n",
+        "        return \"D\"\n",
+        "    else:\n",
+        "        return \"F\"\n",
+        "\n",
+        "def add_result(filename):\n",
+        "    try:\n",
+        "        name = input(\"Enter student name: \").strip()\n",
+        "        roll_number = input(\"Enter roll number: \").strip()\n",
+        "        marks = float(input(\"Enter marks (0-100): \"))\n",
+        "\n",
+        "        if not name or not roll_number:\n",
+        "            print(\"Name and roll number cannot be empty.\")\n",
+        "            return\n",
+        "        if marks < 0 or marks > 100:\n",
+        "            print(\"Marks must be between 0 and 100.\")\n",
+        "            return\n",
+        "\n",
+        "        grade = calculate_grade(marks)\n",
+        "        with open(filename, \"a\", encoding=\"utf-8\") as file:\n",
+        "            file.write(f\"{name},{roll_number},{marks},{grade}\\n\")\n",
+        "\n",
+        "        print(\"Result saved successfully. Grade:\", grade)\n",
+        "    except ValueError:\n",
+        "        print(\"Invalid marks. Please enter a number.\")\n",
+        "\n",
+        "def display_results(filename):\n",
+        "    try:\n",
+        "        with open(filename, \"r\", encoding=\"utf-8\") as file:\n",
+        "            records = file.readlines()\n",
+        "\n",
+        "        if not records:\n",
+        "            print(\"No student records found.\")\n",
+        "            return\n",
+        "\n",
+        "        print(\"\\n--- Student Results ---\")\n",
+        "        for record in records:\n",
+        "            details = record.strip().split(\",\")\n",
+        "            if len(details) == 4:\n",
+        "                name, roll_number, marks, grade = details\n",
+        "                print(\"Name:\", name,\n",
+        "                      \"| Roll No:\", roll_number,\n",
+        "                      \"| Marks:\", marks,\n",
+        "                      \"| Grade:\", grade)\n",
+        "    except FileNotFoundError:\n",
+        "        print(\"No result file exists yet. Add a result first.\")\n",
+        "\n",
+        "def show_menu():\n",
+        "    filename = \"student_results.txt\"\n",
+        "\n",
+        "    while True:\n",
+        "        print(\"\\n===== Student Result Manager =====\")\n",
+        "        print(\"1. Add student result\")\n",
+        "        print(\"2. Display all results\")\n",
+        "        print(\"3. Exit\")\n",
+        "\n",
+        "        choice = input(\"Enter your choice: \").strip()\n",
+        "\n",
+        "        if choice == \"1\":\n",
+        "            add_result(filename)\n",
+        "        elif choice == \"2\":\n",
+        "            display_results(filename)\n",
+        "        elif choice == \"3\":\n",
+        "            print(\"Program closed.\")\n",
+        "            break\n",
         "        else:\n",
-        "            print(\"Amount must be greater than zero.\")\n",
+        "            print(\"Invalid choice. Please select 1, 2, or 3.\")\n",
         "\n",
-        "    def withdraw(self, amount):\n",
-        "        if 0 < amount <= self.__balance:\n",
-        "            self.__balance -= amount\n",
-        "            print(\"Withdrawal successful.\")\n",
-        "        else:\n",
-        "            print(\"Insufficient balance or invalid amount.\")\n",
-        "\n",
-        "    def get_balance(self):\n",
-        "        return self.__balance\n",
-        "\n",
-        "account = BankAccount(\"Ahsan\", 10000)\n",
-        "account.deposit(2000)\n",
-        "account.withdraw(3000)\n",
-        "print(\"Account holder:\", account.owner)\n",
-        "print(\"Current balance:\", account.get_balance())"
-      ]
-    },
-    {
-      "cell_type": "markdown",
-      "metadata": {},
-      "source": [
-        "## 9. Abstraction\n",
-        "\n",
-        "Abstraction hides implementation details and exposes only the required operations. Python supports abstraction through the `ABC` class and `@abstractmethod`."
-      ]
-    },
-    {
-      "cell_type": "code",
-      "execution_count": null,
-      "metadata": {},
-      "outputs": [],
-      "source": [
-        "from abc import ABC, abstractmethod\n",
-        "\n",
-        "class Payment(ABC):\n",
-        "    @abstractmethod\n",
-        "    def pay(self, amount):\n",
-        "        pass\n",
-        "\n",
-        "class CashPayment(Payment):\n",
-        "    def pay(self, amount):\n",
-        "        print(\"Paid Rs.\", amount, \"using cash.\")\n",
-        "\n",
-        "class CardPayment(Payment):\n",
-        "    def pay(self, amount):\n",
-        "        print(\"Paid Rs.\", amount, \"using card.\")\n",
-        "\n",
-        "payments = [CashPayment(), CardPayment()]\n",
-        "\n",
-        "for payment in payments:\n",
-        "    payment.pay(1500)"
-      ]
-    },
-    {
-      "cell_type": "markdown",
-      "metadata": {},
-      "source": [
-        "## 10. Composition\n",
-        "\n",
-        "Composition represents a “has-a” relationship. One class contains an object of another class and uses it to perform a task."
-      ]
-    },
-    {
-      "cell_type": "code",
-      "execution_count": null,
-      "metadata": {},
-      "outputs": [],
-      "source": [
-        "class Engine:\n",
-        "    def start(self):\n",
-        "        print(\"Engine started.\")\n",
-        "\n",
-        "class Car:\n",
-        "    def __init__(self, engine):\n",
-        "        self.engine = engine  # Car has an Engine object\n",
-        "\n",
-        "    def start_car(self):\n",
-        "        self.engine.start()\n",
-        "        print(\"Car is ready to drive.\")\n",
-        "\n",
-        "car_engine = Engine()\n",
-        "my_car = Car(car_engine)\n",
-        "my_car.start_car()"
+        "show_menu()"
       ]
     },
     {
@@ -538,9 +424,23 @@
       "source": [
         "## Conclusion\n",
         "\n",
-        "This assignment demonstrates all the OOP topics listed in the provided screenshot. Each topic is explained briefly and followed by a Python example using classes and objects. The examples are separated into cells so they can be run individually in Jupyter Notebook.\n",
+        "This notebook covers the topics listed in the Assignment 04 screenshot:\n",
+        "- Functions, parameters, arguments and return statements\n",
+        "- Default arguments, `*args` and `**kwargs`\n",
+        "- Local and global variable scope\n",
+        "- Built-in modules and imports\n",
+        "- A custom module\n",
+        "- File writing, reading and appending\n",
+        "- Exception handling\n",
+        "- A small function-based project\n",
         "\n",
-        "**How to run:** Open this `.ipynb` file in Jupyter Notebook or Google Colab, then choose **Run All**. Make sure Python 3 is selected as the kernel."
+        "### How to run\n",
+        "1. Open this notebook in Jupyter Notebook or Google Colab.\n",
+        "2. Run cells from top to bottom.\n",
+        "3. For Question 9 and Question 10, enter the requested values when prompted.\n",
+        "4. In Question 6, run the `%%writefile` cell before importing `my_operations`.\n",
+        "\n",
+        "**Reminder:** The actual question statements were not visible in the supplied screenshot. These are syllabus-matched practice solutions, not a claim that they reproduce the teacher's unseen wording."
       ]
     }
   ],
